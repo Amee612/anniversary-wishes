@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 4th Wedding Anniversary 💍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 25%, #ffe6f0 50%, #e6f0ff 75%, #ffeef8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: fadeIn 1.5s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #8b5a9f;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease-out;
+            font-style: italic;
+        }
+
+        .names {
+            font-size: 1.8rem;
+            color: #c2185b;
+            margin: 30px 0;
+            font-weight: 500;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .anniversary-info {
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid rgba(214, 51, 132, 0.2);
+            animation: fadeIn 3s ease-out;
+        }
+
+        .date-display {
+            font-size: 1.1rem;
+            color: #6a4c93;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .countdown {
+            font-size: 1.5rem;
+            color: #d63384;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            color: #c2185b;
+            display: inline-block;
+            margin: 0 5px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin: 30px 0;
+            animation: fadeIn 3.5s ease-out;
+            font-style: italic;
+        }
+
+        .love-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.3);
+            transition: all 0.3s ease;
+            animation: fadeIn 4s ease-out;
+            font-family: 'Georgia', serif;
+            font-weight: 500;
+        }
+
+        .love-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(214, 51, 132, 0.4);
+        }
+
+        .love-button:active {
+            transform: translateY(-1px);
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Slideshow */
+        .slideshow {
+            margin-top: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            animation: fadeIn 4s ease-out;
+        }
+
+        .slideshow-inner {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 65%;
+            background: #fbe9f2;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slideshow-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 0 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(214, 51, 132, 0.3);
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .dot.active {
+            background: #d63384;
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.25);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .names {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 35px 25px;
+                border-radius: 25px;
+            }
+
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+
+            .countdown {
+                font-size: 1.2rem;
+            }
+
+            .message {
+                font-size: 1rem;
+            }
+
+            .slideshow {
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .names {
+                font-size: 1.3rem;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .anniversary-info {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="content">
+                <h1>Happy 4th Wedding Anniversary 💍</h1>
+                <p class="subtitle">Celebrating Love & Togetherness ❤️</p>
+                
+                <div class="names">
+                    My Dear Sister & Jiju,
+                </div>
+                
+                <div class="anniversary-info">
+                    <div class="date-display">💒 Married since 5th February 2022</div>
+                    <div class="countdown">
+                        <span class="countdown-number" id="days">0</span> beautiful days of love and companionship
+                    </div>
+                </div>
+                
+                <div class="message">
+                    To my beloved Sister & Jiju — you have completed four wonderful years of marriage, walking hand in hand through every joy and every challenge.
+                    <br><br>
+                    "A successful marriage requires falling in love many times, always with the same person."
+                    <br><br>
+                    May your love continue to grow deeper with each passing day.<br>
+                    Here's to a lifetime of happiness, laughter, and cherished family moments together! 💑✨
+                </div>
+
+                <div class="slideshow" aria-label="Romantic memories slideshow">
+                    <div class="slideshow-inner">
+                        <div class="slide active">
+                            <img src="images/img1.jpg" alt="Romantic wedding memory 1">
+                        </div>
+                        <div class="slide">
+                            <img src="images/img2.jpg" alt="Romantic wedding memory 2">
+                        </div>
+                        <div class="slide">
+                            <img src="images/img3.jpg" alt="Romantic wedding memory 3">
+                        </div>
+                        <div class="slide">
+                            <img src="images/img4.jpg" alt="Romantic wedding memory 4">
+                        </div>
+                    </div>
+                    <div class="slideshow-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                    </div>
+                </div>
+                
+                <button class="love-button" onclick="showLove()">With Love ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Calculate days since wedding
+        function calculateDaysSinceWedding() {
+            const weddingDate = new Date('2022-02-05');
+            const today = new Date();
+            const diffTime = Math.abs(today - weddingDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Update countdown
+        function updateCountdown() {
+            const days = calculateDaysSinceWedding();
+            document.getElementById('days').textContent = days.toLocaleString();
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            
+            const heartsContainer = document.getElementById('heartsContainer');
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Create hearts periodically
+        function startHeartAnimation() {
+            setInterval(createHeart, 800);
+        }
+
+        // Show love message
+        function showLove() {
+            const messages = [
+                "💕 Wishing you endless love and happiness! 💕",
+                "🌟 May your bond grow stronger each day! 🌟",
+                "💑 Here's to forever together! 💑",
+                "🌹 Love, laughter, and happily ever after! 🌹",
+                "✨ You two are meant to be! ✨"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create a temporary message element
+            const messageDiv = document.createElement('div');
+            messageDiv.textContent = randomMessage;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+                color: white;
+                padding: 20px 40px;
+                border-radius: 20px;
+                font-size: 1.3rem;
+                z-index: 1000;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                animation: fadeIn 0.5s ease-out;
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'fadeIn 0.5s ease-out reverse';
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 500);
+            }, 2000);
+        }
+
+        // Slideshow
+        let slideIndex = 0;
+        let slideIntervalId = null;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            if (!slides.length) return;
+
+            slideIndex = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === slideIndex);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === slideIndex);
+            });
+        }
+
+        function nextSlide() {
+            showSlide(slideIndex + 1);
+        }
+
+        function startSlideshow() {
+            const dots = document.querySelectorAll('.dot');
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.getAttribute('data-index'), 10);
+                    showSlide(index);
+                    // restart timer on manual change
+                    if (slideIntervalId) clearInterval(slideIntervalId);
+                    slideIntervalId = setInterval(nextSlide, 3000);
+                });
+            });
+
+            showSlide(0);
+            slideIntervalId = setInterval(nextSlide, 3000);
+        }
+
+        // Initialize
+        updateCountdown();
+        startHeartAnimation();
+        startSlideshow();
+        
+        // Update countdown every minute
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>
